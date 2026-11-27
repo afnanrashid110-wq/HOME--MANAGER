@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#102a56">
+<title>HOME MANAGEMENT SYSTEM</title>
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#102a56;--blue:#1e56a0;--pale:#edf3fb;--ink:#182338;--muted:#718096;--line:#e5eaf1;--white:#fff;--green:#16845b;--red:#c13d48;--gold:#c89b3c}
+*{box-sizing:border-box}body{margin:0;background:#f4f7fb;color:var(--ink);font-family:Inter,"Noto Sans Bengali",sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+#login{min-height:100vh;display:grid;place-items:center;padding:22px;background:linear-gradient(145deg,#0d2145,#174783)}.login-card{width:min(420px,100%);background:white;border-radius:22px;padding:34px;box-shadow:0 25px 70px #06152d55;text-align:center}.brandmark{width:84px;height:84px;margin:0 auto 15px;border-radius:22px;background:#eef4fc;display:grid;place-items:center}.brandmark svg{width:66px;height:66px}.login-card h1{font-size:21px;margin:8px 0;color:var(--navy)}.login-card p{color:var(--muted);font-size:13px;line-height:1.7}.primary,.secondary,.danger{border:0;border-radius:10px;padding:11px 16px;font-weight:700}.primary{background:var(--navy);color:white}.secondary{background:var(--pale);color:var(--navy)}.danger{background:#fff0f0;color:var(--red)}.google{width:100%;margin-top:15px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:13px;font-weight:700;color:#263449}
+#app{display:none;min-height:100vh}.sidebar{position:fixed;inset:0 auto 0 0;width:248px;background:var(--navy);color:white;padding:22px 15px;z-index:20;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:4px 8px 25px}.brand .brandmark{width:43px;height:43px;margin:0;border-radius:12px;background:#fff}.brand .brandmark svg{width:35px;height:35px}.brand strong{font-size:13px;letter-spacing:.5px}.brand small{display:block;color:#b8c9e3;font-size:10px;margin-top:4px}.nav{display:grid;gap:6px}.nav button{border:0;text-align:left;background:transparent;color:#d9e5f5;padding:12px 13px;border-radius:10px;font-size:13px;font-weight:600}.nav button.active,.nav button:hover{background:#ffffff1c;color:#fff}.nav button span{display:inline-block;width:25px}.sidebar-foot{margin-top:auto;color:#a9bdd9;font-size:11px;padding:12px}
+main{margin-left:248px;padding:26px;max-width:1600px}.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}.topbar h2{margin:0;font-size:22px;color:var(--navy)}.topbar p{margin:5px 0 0;color:var(--muted);font-size:12px}.top-actions{display:flex;gap:8px;align-items:center}.avatar{width:34px;height:34px;border-radius:50%;background:#dce8f8;display:grid;place-items:center;color:var(--navy);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:18px;box-shadow:0 3px 14px #1b355408}.stat small{color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;color:var(--navy);margin-top:10px}.stat em{font-style:normal;font-size:11px;color:var(--muted)}.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:22px 0 12px}.section-head h3{margin:0;color:var(--navy);font-size:16px}.panel{margin-top:14px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:620px}th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);font-size:12px}th{color:var(--muted);font-weight:700;background:#fafbfd}td{color:#344258}.pill{display:inline-block;border-radius:30px;padding:4px 9px;font-size:10px;font-weight:700;background:#edf3fb;color:var(--blue)}.pill.paid{background:#e7f7ef;color:var(--green)}.pill.due{background:#fff1e7;color:#b65b1b}.muted{color:var(--muted)}.empty{padding:25px;text-align:center;color:var(--muted);font-size:13px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field{display:grid;gap:6px}.field.full{grid-column:1/-1}.field label{font-size:11px;color:#526176;font-weight:700}.field input,.field select,.field textarea{width:100%;border:1px solid #dce3ed;border-radius:9px;padding:11px;background:white;color:var(--ink);outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#4a78b8}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:15px}.modal{position:fixed;inset:0;background:#07172e88;display:none;align-items:center;justify-content:center;padding:15px;z-index:50}.modal.show{display:flex}.modal-box{background:white;border-radius:16px;padding:22px;width:min(620px,100%);max-height:90vh;overflow:auto}.modal-box h3{margin:0 0 16px;color:var(--navy)}.mobile-menu{display:none}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#172b49;color:white;padding:11px 17px;border-radius:10px;font-size:12px;z-index:90;box-shadow:0 8px 25px #0003}
+.receipt{background:white;color:#182338;padding:28px;max-width:720px;margin:auto;border:1px solid #dce3ed}.receipt-head{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid var(--navy);padding-bottom:15px}.receipt-brand{display:flex;align-items:center;gap:10px}.receipt-brand .brandmark{width:48px;height:48px;margin:0}.receipt h2{font-size:18px;margin:0;color:var(--navy)}.receipt table{min-width:0}.receipt .total{font-size:19px;font-weight:800;color:var(--navy);text-align:right}.receipt-foot{text-align:center;font-size:10px;color:#718096;margin-top:25px}
+@media(max-width:900px){.sidebar{width:220px}main{margin-left:220px;padding:20px}.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){.sidebar{transform:translateX(-100%);transition:.2s;width:260px}.sidebar.open{transform:translateX(0)}main{margin-left:0;padding:17px}.mobile-menu{display:inline-block}.topbar h2{font-size:18px}.grid{gap:9px}.stat{padding:13px}.stat strong{font-size:19px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.top-actions .user-email{display:none}}
+@media print{body{background:white}.sidebar,.topbar,.no-print{display:none!important}main{margin:0;padding:0}.receipt{border:0;max-width:none}}
+</style>
+</head>
+<body>
+<section id="login">
+ <div class="login-card">
+  <div class="brandmark"><svg viewBox="0 0 100 100" fill="none"><path d="M10 48 50 15l40 33" stroke="#102a56" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M22 44v40h56V44" stroke="#102a56" stroke-width="8" stroke-linejoin="round"/><rect x="38" y="54" width="24" height="30" rx="3" fill="#1e56a0"/><path d="m66 37 8 8 15-17" stroke="#1e56a0" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+  <h1>HOME MANAGEMENT SYSTEM</h1><p>HOME MANAGER<br>নিরাপদে লগইন করে আপনার সম্পত্তির হিসাব পরিচালনা করুন।</p>
+  <button class="google" id="googleLogin"><svg width="19" height="19" viewBox="0 0 48 48" aria-hidden="true" style="vertical-align:middle;margin-right:10px"><path fill="#4285F4" d="M43.6 24.5c0-1.4-.1-2.8-.4-4.1H24v7.8h11a9.4 9.4 0 0 1-4.1 6.2v5.1h6.7c3.9-3.6 6-8.8 6-15z"/><path fill="#34A853" d="M24 44c5.3 0 9.8-1.8 13.1-4.8l-6.7-5.1c-1.8 1.2-4 1.9-6.4 1.9-4.9 0-9.1-3.3-10.6-7.8H6.5v5.3A20 20 0 0 0 24 44z"/><path fill="#FBBC05" d="M13.4 28.2a12 12 0 0 1 0-8.4v-5.3H6.5a20 20 0 0 0 0 19z"/><path fill="#EA4335" d="M24 12c2.9 0 5.5 1 7.5 3l5.7-5.7C33.8 6 29.3 4 24 4A20 20 0 0 0 6.5 14.5l6.9 5.3C14.9 15.3 19.1 12 24 12z"/></svg>Sign in with Google</button>
+  <p id="loginError" style="color:#c13d48"></p>
+ </div>
+</section>
+<div id="app">
+<aside class="sidebar" id="sidebar">
+ <div class="brand"><div class="brandmark"><svg viewBox="0 0 100 100" fill="none"><path d="M10 48 50 15l40 33" stroke="#102a56" stroke-width="9" stroke-linecap="round"/><path d="M22 44v40h56V44" stroke="#102a56" stroke-width="8"/><rect x="38" y="54" width="24" height="30" rx="3" fill="#1e56a0"/></svg></div><div><strong>HOME MANAGER</strong><small>PROPERTY CONTROL</small></div></div>
+ <nav class="nav">
+  <button class="active" data-page="dashboard"><span>▦</span> Dashboard</button>
+  <button data-page="units"><span>⌂</span> Units / ফ্ল্যাট</button>
+  <button data-page="tenants"><span>♙</span> Tenants / ভাড়াটিয়া</button>
+  <button data-page="invoices"><span>▤</span> Monthly Bills</button>
+  <button data-page="deposits"><span>◇</span> Security Deposits</button>
+  <button data-page="expenses"><span>↗</span> Expenses</button>
+  <button data-page="reports"><span>▥</span> Monthly Reports</button>
+ </nav>
+ <div class="sidebar-foot">HOME MANAGEMENT SYSTEM<br>Private Property Account</div>
+</aside>
+<main>
+ <header class="topbar"><div style="display:flex;align-items:center;gap:10px"><button class="secondary mobile-menu" id="menuBtn">☰</button><div><h2 id="pageTitle">Dashboard</h2><p id="pageSub">আপনার সম্পত্তির সারসংক্ষেপ</p></div></div><div class="top-actions"><span class="user-email muted" id="userEmail"></span><div class="avatar" id="userAvatar">H</div><button class="secondary" id="logoutBtn">Logout</button></div></header>
+ <section id="page-dashboard" class="page">
+  <div class="grid">
+   <div class="stat"><small>মোট ভাড়ার ইউনিট</small><strong id="sUnits">6</strong><em>Rental units</em></div>
+   <div class="stat"><small>সক্রিয় ভাড়াটিয়া</small><strong id="sTenants">0</strong><em>Active tenancies</em></div>
+   <div class="stat"><small>এই মাসে আদায়</small><strong id="sPaid">৳0</strong><em>Payments received</em></div>
+   <div class="stat"><small>মোট বকেয়া</small><strong id="sDue">৳0</strong><em>Outstanding balance</em></div>
+  </div>
+  <div class="section-head"><h3>সাম্প্রতিক বিল</h3><button class="secondary" onclick="showPage('invoices')">সব বিল দেখুন</button></div>
+  <div class="panel table-wrap"><table><thead><tr><th>মাস</th><th>ইউনিট</th><th>ভাড়াটিয়া</th><th>মোট</th><th>বকেয়া</th><th>Status</th></tr></thead><tbody id="recentInvoices"></tbody></table></div>
+ </section>
+ <section id="page-units" class="page hidden"><div class="section-head"><h3>ফ্ল্যাট / ইউনিট তালিকা</h3><button class="primary" onclick="openUnit()">+ Add / Edit Unit</button></div><div class="panel table-wrap"><table><thead><tr><th>Unit</th><th>Tenant</th><th>Phone</th><th>Monthly Rent</th><th>Other charges</th><th>Status</th><th></th></tr></thead><tbody id="unitsRows"></tbody></table></div></section>
+ <section id="page-tenants" class="page hidden"><div class="section-head"><h3>Tenant Directory</h3><button class="primary" onclick="openTenant()">+ Add Tenant</button></div><div class="panel table-wrap"><table><thead><tr><th>Name</th><th>Unit</th><th>Phone</th><th>Move-in</th><th>Advance held</th><th>Status</th></tr></thead><tbody id="tenantRows"></tbody></table></div></section>
+ <section id="page-invoices" class="page hidden"><div class="section-head"><h3>মাসিক বিল ও পেমেন্ট</h3><button class="primary" onclick="openInvoice()">+ Create Monthly Bill</button></div><div class="panel table-wrap"><table><thead><tr><th>Invoice</th><th>Month</th><th>Tenant / Unit</th><th>Total</th><th>Paid</th><th>Due</th><th>Action</th></tr></thead><tbody id="invoiceRows"></tbody></table></div></section>
+ <section id="page-deposits" class="page hidden"><div class="section-head"><h3>Security Deposit Ledger</h3><button class="primary" onclick="openDeposit()">+ Add Deposit / Refund</button></div><p class="muted" style="font-size:12px">জামানত মাসিক ভাড়া বা বিলের সঙ্গে যোগ হবে না। প্রতিটি জমা ও ফেরত আলাদাভাবে সংরক্ষিত হবে।</p><div class="panel table-wrap"><table><thead><tr><th>Token</th><th>Date</th><th>Tenant</th><th>Unit</th><th>Type</th><th>Amount</th><th>Receipt</th></tr></thead><tbody id="depositRows"></tbody></table></div></section>
+ <section id="page-expenses" class="page hidden"><div class="section-head"><h3>বাড়ির খরচ</h3><button class="primary" onclick="openExpense()">+ Add Expense</button></div><div class="panel table-wrap"><table><thead><tr><th>Date</th><th>Category</th><th>Note</th><th>Amount</th></tr></thead><tbody id="expenseRows"></tbody></table></div></section>
+ <section id="page-reports" class="page hidden"><div class="section-head"><h3>Monthly Report</h3><input type="month" id="reportMonth"></div><div class="grid"><div class="stat"><small>মোট বিল</small><strong id="rBilled">৳0</strong></div><div class="stat"><small>মোট আদায়</small><strong id="rPaid">৳0</strong></div><div class="stat"><small>বকেয়া</small><strong id="rDue">৳0</strong></div><div class="stat"><small>বাড়ির খরচ</small><strong id="rExpense">৳0</strong></div></div></section>
+</main></div>
+<div class="modal" id="modal"><div class="modal-box"><div id="modalContent"></div></div></div><div id="toast" class="toast hidden"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-storage-compat.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* Firebase Web configuration supplied by the project owner */
+const firebaseConfig = {
+ apiKey: "AIzaSyBxB8qcw7K3iX5zfEynUwsWF5CnUKPLwOQ",
+ authDomain: "home-management-system-42091.firebaseapp.com",
+ projectId: "home-management-system-42091",
+ storageBucket: "home-management-system-42091.firebasestorage.app",
+ messagingSenderId: "749536821057",
+ appId: "1:749536821057:web:9e8bf7076b023b27696bc0",
+ measurementId: "G-GWNX005J1C"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(), db=firebase.firestore(), storage=firebase.storage();
+let currentUser=null, units=[], tenants=[], invoices=[], deposits=[], expenses=[];
+const unitDefs=["1A - East","1B - West","2A - East","2B - West","4A - East","4B - West"];
+const money=n=>"৳"+Number(n||0).toLocaleString("en-BD",{maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+const monthNow=()=>today().slice(0,7);
+const uidPath=(col,id)=>db.collection("users").doc(currentUser.uid).collection(col).doc(id);
+const col= name=>db.collection("users").doc(currentUser.uid).collection(name);
+function toast(t){const e=document.getElementById("toast");e.textContent=t;e.classList.remove("hidden");setTimeout(()=>e.classList.add("hidden"),2600)}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showPage(p){document.querySelectorAll(".page").forEach(x=>x.classList.add("hidden"));document.getElementById("page-"+p).classList.remove("hidden");document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.page===p));const titles={dashboard:"Dashboard",units:"Units / ফ্ল্যাট",tenants:"Tenants / ভাড়াটিয়া",invoices:"Monthly Bills",deposits:"Security Deposits",expenses:"Expenses",reports:"Monthly Reports"};document.getElementById("pageTitle").textContent=titles[p];document.getElementById("sidebar").classList.remove("open");renderAll()}
+document.querySelectorAll(".nav button").forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+document.getElementById("menuBtn").onclick=()=>document.getElementById("sidebar").classList.toggle("open");
+auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL).catch(()=>{});
+document.getElementById("googleLogin").onclick=async()=>{
+ const btn=document.getElementById("googleLogin"),err=document.getElementById("loginError");
+ btn.disabled=true;err.textContent="";
+ try{
+  const provider=new firebase.auth.GoogleAuthProvider();
+  provider.setCustomParameters({prompt:"select_account"});
+  await auth.signInWithPopup(provider);
+ }catch(e){
+  if(["auth/popup-blocked","auth/operation-not-supported-in-this-environment","auth/web-storage-unsupported"].includes(e.code)){
+   try{const provider=new firebase.auth.GoogleAuthProvider();provider.setCustomParameters({prompt:"select_account"});await auth.signInWithRedirect(provider);}
+   catch(re){err.textContent="Google Login হয়নি: "+re.message;btn.disabled=false;}
+  }else{err.textContent=(e.code==="auth/unauthorized-domain"?"Firebase Console → Authentication → Settings → Authorized domains-এ আপনার GitHub Pages domain যোগ করুন। ":"Google Login হয়নি: ")+e.message;btn.disabled=false;}
+ }
+};
+auth.getRedirectResult().catch(e=>{document.getElementById("loginError").textContent="Google Login হয়নি: "+e.message;});
+document.getElementById("logoutBtn").onclick=()=>auth.signOut();
+auth.onAuthStateChanged(async user=>{currentUser=user;if(!user){document.getElementById("login").style.display="grid";document.getElementById("app").style.display="none";return}document.getElementById("login").style.display="none";document.getElementById("app").style.display="block";document.getElementById("userEmail").textContent=user.email||"";document.getElementById("userAvatar").textContent=(user.displayName||"H")[0].toUpperCase();await loadData()});
+async function readCol(name){const snap=await col(name).get();return snap.docs.map(d=>({id:d.id,...d.data()}))}
+async function loadData(){try{[units,tenants,invoices,deposits,expenses]=await Promise.all(["units","tenants","invoices","deposits","expenses"].map(readCol));for(const u of unitDefs){if(!units.some(x=>x.id===u)){const old=units.find(x=>x.unit===u);if(old)continue;}}renderAll()}catch(e){toast("ডাটা লোড হয়নি: "+e.message)}}
+function renderAll(){renderUnits();renderTenants();renderInvoices();renderDeposits();renderExpenses();renderDashboard();renderReport()}
+function renderUnits(){const rows=unitDefs.map(name=>{const u=units.find(x=>x.id===name)||units.find(x=>x.unit===name)||{};const t=tenants.find(x=>x.id===u.tenantId&&x.status!=="Archived")||tenants.find(x=>x.unitId===name&&x.status!=="Archived");return `<tr><td><b>${esc(name)}</b></td><td>${esc(t?.name||u.tenantName||"Vacant")}</td><td>${esc(t?.phone||u.phone||"—")}</td><td>${money(u.rent)}</td><td>${money((u.gas||0)+(u.water||0)+(u.garbage||0)+(u.other||0))}</td><td><span class="pill ${t?"paid":"due"}">${t?"Occupied":"Vacant"}</span></td><td><button class="secondary" onclick="openUnit('${esc(name)}')">Edit</button></td></tr>`}).join("");document.getElementById("unitsRows").innerHTML=rows}
+function renderTenants(){document.getElementById("tenantRows").innerHTML=tenants.map(t=>`<tr><td><b>${esc(t.name)}</b></td><td>${esc(t.unitId||"—")}</td><td>${esc(t.phone||"—")}</td><td>${esc(t.moveIn||"—")}</td><td>${money(depositBalance(t.id))}</td><td><span class="pill ${t.status==="Archived"?"due":"paid"}">${esc(t.status||"Active")}</span></td></tr>`).join("")||'<tr><td colspan="6" class="empty">এখনো কোনো ভাড়াটিয়া যোগ করা হয়নি</td></tr>'}
+function renderInvoices(){document.getElementById("invoiceRows").innerHTML=invoices.sort((a,b)=>(b.month||"").localeCompare(a.month||"")).map(i=>{let paid=Number(i.paid||0),due=Math.max(0,Number(i.total||0)-paid);return `<tr><td>${esc(i.invoiceNo||i.id)}</td><td>${esc(i.month||"")}</td><td>${esc(i.tenantName||"")} / ${esc(i.unitId||"")}</td><td>${money(i.total)}</td><td>${money(paid)}</td><td>${money(due)}</td><td><button class="secondary" onclick="addPayment('${i.id}')">Payment</button> <button class="secondary" onclick="printInvoice('${i.id}')">Receipt</button></td></tr>`}).join("")||'<tr><td colspan="7" class="empty">কোনো বিল নেই</td></tr>'}
+function renderDeposits(){document.getElementById("depositRows").innerHTML=deposits.sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(d=>`<tr><td>${esc(d.token)}</td><td>${esc(d.date)}</td><td>${esc(d.tenantName)}</td><td>${esc(d.unitId)}</td><td>${esc(d.type)}</td><td>${money(d.amount)}</td><td><button class="secondary" onclick="printDeposit('${d.id}')">PDF / Print</button></td></tr>`).join("")||'<tr><td colspan="7" class="empty">কোনো জমা বা ফেরতের তথ্য নেই</td></tr>'}
+function renderExpenses(){document.getElementById("expenseRows").innerHTML=expenses.sort((a,b)=>(b.date||"").localeCompare(a.date||"")).map(x=>`<tr><td>${esc(x.date)}</td><td>${esc(x.category)}</td><td>${esc(x.note||"")}</td><td>${money(x.amount)}</td></tr>`).join("")||'<tr><td colspan="4" class="empty">কোনো খরচ যোগ করা হয়নি</td></tr>'}
+function renderDashboard(){const active=tenants.filter(t=>t.status!=="Archived");let paid=invoices.reduce((s,x)=>s+Number(x.paid||0),0),due=invoices.reduce((s,x)=>s+Math.max(0,Number(x.total||0)-Number(x.paid||0)),0);document.getElementById("sUnits").textContent=6;document.getElementById("sTenants").textContent=active.length;document.getElementById("sPaid").textContent=money(paid);document.getElementById("sDue").textContent=money(due);document.getElementById("recentInvoices").innerHTML=invoices.slice(-6).reverse().map(i=>`<tr><td>${esc(i.month)}</td><td>${esc(i.unitId)}</td><td>${esc(i.tenantName)}</td><td>${money(i.total)}</td><td>${money(Math.max(0,i.total-(i.paid||0)))}</td><td><span class="pill ${(i.paid||0)>=i.total?"paid":"due"}">${(i.paid||0)>=i.total?"PAID":"DUE"}</span></td></tr>`).join("")||'<tr><td colspan="6" class="empty">এখনো কোনো বিল তৈরি হয়নি</td></tr>'}
+function renderReport(){const m=document.getElementById("reportMonth").value||monthNow();const list=invoices.filter(i=>i.month===m);document.getElementById("rBilled").textContent=money(list.reduce((s,x)=>s+Number(x.total||0),0));document.getElementById("rPaid").textContent=money(list.reduce((s,x)=>s+Number(x.paid||0),0));document.getElementById("rDue").textContent=money(list.reduce((s,x)=>s+Math.max(0,Number(x.total||0)-Number(x.paid||0)),0));document.getElementById("rExpense").textContent=money(expenses.filter(x=>(x.date||"").slice(0,7)===m).reduce((s,x)=>s+Number(x.amount||0),0))}
+document.getElementById("reportMonth").value=monthNow();document.getElementById("reportMonth").onchange=renderReport;
+function modal(title,body){document.getElementById("modalContent").innerHTML=`<h3>${title}</h3>${body}<div class="actions"><button class="secondary" onclick="closeModal()">Cancel</button></div>`;document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+function openUnit(id=""){const u=units.find(x=>x.id===id)||{};modal("Unit Information",`<form id="unitForm" class="form-grid"><div class="field full"><label>Unit</label><select name="id">${unitDefs.map(x=>`<option ${x===id?"selected":""}>${x}</option>`).join("")}</select></div>${field("rent","Monthly rent",u.rent||0,"number")}${field("gas","Gas charge",u.gas||0,"number")}${field("water","Water charge",u.water||0,"number")}${field("garbage","Garbage charge",u.garbage||0,"number")}${field("other","Other charge",u.other||0,"number")}<div class="field full"><label>Note</label><input name="note" value="${esc(u.note||"")}"></div><button class="primary" type="submit">Save Unit</button></form>`);document.getElementById("unitForm").onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),key=f.get("id");await uidPath("units",key).set({unit:key,rent:+f.get("rent"),gas:+f.get("gas"),water:+f.get("water"),garbage:+f.get("garbage"),other:+f.get("other"),note:f.get("note"),updatedAt:firebase.firestore.FieldValue.serverTimestamp()},{merge:true});closeModal();await loadData();toast("Unit saved")}}
+function field(name,label,value="",type="text"){return `<div class="field"><label>${label}</label><input name="${name}" type="${type}" value="${esc(value)}" ${type==="number"?'min="0" step="0.01"':""} required></div>`}
+function openTenant(){modal("Add Tenant",`<form id="tenantForm" class="form-grid">${field("name","Tenant name")}${field("phone","Phone / WhatsApp") }<div class="field"><label>Unit</label><select name="unitId">${unitDefs.map(x=>`<option>${x}</option>`).join("")}</select></div>${field("moveIn","Move-in date",today(),"date")}${field("advance","Initial security deposit",0,"number")}<div class="field full"><label>Tenant note</label><textarea name="note"></textarea></div><button class="primary" type="submit">Save Tenant</button></form>`);document.getElementById("tenantForm").onsubmit=async e=>{e.preventDefault();const f=new FormData(e.target),id=col("tenants").doc().id;const t={name:f.get("name"),phone:normalizePhone(f.get("phone")),unitId:f.get("unitId"),moveIn:f.get("moveIn"),status:"Active",note:f.get("note"),createdAt:firebase.firestore.FieldValue.serverTimestamp()};await uidPath("tenants",id).set(t);if(+f.get("advance")>0){const token=await nextToken();await col("deposits").add({token,date:today(),tenantId:id,tenantName:t.name,unitId:t.unitId,type:"Deposit",amount:+f.get("advance"),createdAt:firebase.firestore.FieldValue.serverTimestamp()})}closeModal();await loadData();toast("Tenant added")}}
+function normalizePhone(p){let n=String(p||"").replace(/\D/g,"");if(n.startsWith("0"))n="88"+n;return n}
+function openInvoice(){const active=tenants.filter(t=>t.status!=="Archived");if(!active.length){toast("আগে Tenant যোগ করুন");return}modal("Create Monthly Bill",`<form id="invoiceForm" class="form-grid"><div class="field full"><label>Tenant</label><select name="tenantId">${active.map(t=>`<option value="${t.id}">${esc(t.name)} — ${esc(t.unitId)}</option>`).join("")}</select></div>${field("month","Billing month",monthNow(),"month")}${field("rent","Rent",0,"number")}${field("charges","Other charges",0,"number")}${field("previousDue","Previous due",0,"number")}<div class="field full"><label>Charge details / note</label><input name="note" placeholder="Gas, water, electricity etc."></div><button class="primary" type="submit">Create Bill</button></form>`);document.getElementById("invoiceForm").onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),t=tenants.find(x=>x.id===f.get("tenantId")),unit=units.find(x=>x.id===t.unitId)||{},rent=+f.get("rent")||Number(unit.rent||0),charges=+f.get("charges")||Number(unit.gas||0)+Number(unit.water||0)+Number(unit.garbage||0)+Number(unit.other||0),prev=+f.get("previousDue"),total=rent+charges+prev;let id=col("invoices").doc().id;await uidPath("invoices",id).set({invoiceNo:"INV-"+f.get("month").replace("-","")+"-"+id.slice(0,5).toUpperCase(),month:f.get("month"),tenantId:t.id,tenantName:t.name,unitId:t.unitId,rent,charges,previousDue:prev,note:f.get("note"),total,paid:0,status:"DUE",createdAt:firebase.firestore.FieldValue.serverTimestamp()});closeModal();await loadData();toast("Monthly bill created")}}
+async function addPayment(id){const inv=invoices.find(x=>x.id===id);if(!inv)return;const due=Math.max(0,Number(inv.total||0)-Number(inv.paid||0));modal("Receive Payment",`<p class="muted">বাকি: <b>${money(due)}</b></p><form id="payForm" class="form-grid">${field("amount","Payment amount",due,"number")}${field("date","Payment date",today(),"date")}<div class="field full"><label>Note</label><input name="note"></div><button class="primary" type="submit">Save Payment</button></form>`);document.getElementById("payForm").onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),amount=+f.get("amount");if(amount<=0||amount>due){toast("সঠিক পেমেন্টের পরিমাণ দিন");return}await col("payments").add({invoiceId:id,tenantId:inv.tenantId,amount,date:f.get("date"),note:f.get("note"),createdAt:firebase.firestore.FieldValue.serverTimestamp()});await uidPath("invoices",id).update({paid:Number(inv.paid||0)+amount,status:Number(inv.paid||0)+amount>=inv.total?"PAID":"PARTIAL"});closeModal();await loadData();toast("Payment saved")}}
+async function nextToken(){const snap=await col("deposits").get();return "ADV-"+new Date().getFullYear()+"-"+String(snap.size+1).padStart(4,"0")}
+function depositBalance(tenantId){return deposits.filter(d=>d.tenantId===tenantId).reduce((s,d)=>s+(d.type==="Refund"?-Number(d.amount||0):Number(d.amount||0)),0)}
+function openDeposit(){const active=tenants.filter(t=>t.status!=="Archived");if(!active.length){toast("আগে Tenant যোগ করুন");return}modal("Security Deposit / Refund",`<form id="depositForm" class="form-grid"><div class="field full"><label>Tenant</label><select name="tenantId">${active.map(t=>`<option value="${t.id}">${esc(t.name)} — ${esc(t.unitId)}</option>`).join("")}</select></div><div class="field"><label>Type</label><select name="type"><option>Deposit</option><option>Refund</option></select></div>${field("amount","Amount",0,"number")}${field("date","Date",today(),"date")}<div class="field full"><label>Note</label><input name="note"></div><button class="primary" type="submit">Save & Create Token</button></form>`);document.getElementById("depositForm").onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),t=tenants.find(x=>x.id===f.get("tenantId")),type=f.get("type"),amount=+f.get("amount");if(amount<=0){toast("Amount দিন");return}if(type==="Refund"&&amount>depositBalance(t.id)){toast("জমা জামানতের বেশি ফেরত দেওয়া যাবে না");return}const token=await nextToken();await col("deposits").add({token,date:f.get("date"),tenantId:t.id,tenantName:t.name,unitId:t.unitId,type,amount,note:f.get("note"),createdAt:firebase.firestore.FieldValue.serverTimestamp()});closeModal();await loadData();const d=deposits.find(x=>x.token===token);if(d)printDeposit(d.id);toast("Deposit record saved")}}
+function openExpense(){modal("Add Expense",`<form id="expenseForm" class="form-grid">${field("date","Date",today(),"date")}${field("category","Category")}${field("amount","Amount",0,"number")}<div class="field full"><label>Note</label><textarea name="note"></textarea></div><button class="primary" type="submit">Save Expense</button></form>`);document.getElementById("expenseForm").onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target);await col("expenses").add({date:f.get("date"),category:f.get("category"),amount:+f.get("amount"),note:f.get("note"),createdAt:firebase.firestore.FieldValue.serverTimestamp()});closeModal();await loadData();toast("Expense saved")}}
+
+async function makePdf(title, lines, tenantPhone, filename){
+ const {jsPDF}=window.jspdf||{}; if(!jsPDF){toast("PDF library load হয়নি");return}
+ const doc=new jsPDF({unit:"mm",format:"a4"}); const navy=[16,42,86], blue=[30,86,160];
+ doc.setFillColor(...navy);doc.rect(0,0,210,34,"F");
+ doc.setTextColor(255,255,255);doc.setFont("helvetica","bold");doc.setFontSize(17);doc.text("HOME MANAGER",15,15);
+ doc.setFont("helvetica","normal");doc.setFontSize(9);doc.text("HOME MANAGEMENT SYSTEM",15,22);
+ doc.setFont("helvetica","bold");doc.setFontSize(12);doc.text(title,195,17,{align:"right"});
+ let y=47;doc.setTextColor(35,48,67);doc.setFontSize(10);
+ for(const line of lines){
+   if(line.kind==="heading"){doc.setFont("helvetica","bold");doc.setTextColor(...blue);doc.text(String(line.text),15,y);y+=8;continue}
+   if(line.kind==="total"){doc.setFont("helvetica","bold");doc.setFontSize(13);doc.setTextColor(...navy);doc.text(String(line.text),195,y,{align:"right"});y+=10;doc.setFontSize(10);continue}
+   doc.setFont("helvetica",line.bold?"bold":"normal");doc.setTextColor(45,57,75);
+   const left=String(line.left||"");const right=String(line.right||"");
+   doc.text(left,15,y);if(right)doc.text(right,195,y,{align:"right"});y+=8;
+   if(y>265){doc.addPage();y=20}
+ }
+ doc.setDrawColor(220,226,235);doc.line(15,278,195,278);
+ doc.setFont("helvetica","italic");doc.setFontSize(8);doc.setTextColor(110,120,135);
+ doc.text("Thank you. Please keep this receipt for your records.",105,285,{align:"center"});
+ const blob=doc.output("blob"),file=new File([blob],filename,{type:"application/pdf"});
+ const clean=normalizePhone(tenantPhone||"");
+ const share=async()=>{
+  if(!clean){toast("Tenant-এর WhatsApp নম্বর সংরক্ষিত নেই");return}
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   try{await navigator.share({files:[file],title:"HOME MANAGER Receipt",text:"আপনার রসিদ PDF"});return}catch(e){if(e.name==="AbortError")return}
+  }
+  doc.save(filename);
+  const msg=encodeURIComponent("আপনার রসিদ PDF পাঠানো হলো। অনুগ্রহ করে ফাইলটি সংযুক্ত করে পাঠান।");
+  window.open("https://wa.me/"+clean+"?text="+msg,"_blank");
+  toast("PDF ডাউনলোড হয়েছে। WhatsApp-এ ফাইলটি Attach করে পাঠান।");
+ };
+ doc.save(filename);
+ const box=document.createElement("div");box.style.cssText="position:fixed;inset:0;background:#07172e99;z-index:9999;display:grid;place-items:center;padding:20px";
+ box.innerHTML='<div style="background:white;padding:24px;border-radius:16px;max-width:340px;width:100%;font-family:Arial;text-align:center"><h3 style="color:#102a56">PDF তৈরি হয়েছে</h3><p style="font-size:13px;color:#667">ফাইল ডাউনলোড হয়েছে। WhatsApp-এ পাঠাতে Share চাপুন।</p><button id="sharePdfNow" style="background:#16845b;color:white;border:0;padding:12px 18px;border-radius:9px;font-weight:bold;width:100%">🟢 WhatsApp-এ PDF শেয়ার করুন</button><button id="closePdfNow" style="margin-top:9px;background:#edf3fb;color:#102a56;border:0;padding:10px;border-radius:9px;width:100%">বন্ধ করুন</button></div>';
+ document.body.appendChild(box);box.querySelector("#sharePdfNow").onclick=share;box.querySelector("#closePdfNow").onclick=()=>box.remove();
+}
+function printInvoice(id){
+ const i=invoices.find(x=>x.id===id);if(!i)return;
+ const t=tenants.find(x=>x.id===i.tenantId)||{};
+ makePdf("MONTHLY BILL / PAYMENT RECEIPT",[
+  {kind:"heading",text:"TENANT DETAILS"},
+  {left:"Tenant",right:i.tenantName},{left:"Unit",right:i.unitId},{left:"Billing month",right:i.month},{left:"Invoice No.",right:i.invoiceNo||i.id},
+  {kind:"heading",text:"BILL BREAKDOWN"},
+  {left:"Monthly rent",right:money(i.rent)},{left:"Other charges",right:money(i.charges)},{left:"Previous due",right:money(i.previousDue)},
+  {kind:"total",text:"Total bill: "+money(i.total)},
+  {left:"Paid so far",right:money(i.paid)},{kind:"total",text:"Remaining due: "+money(Math.max(0,i.total-i.paid))}
+ ],t.phone,"HOME-MANAGER-"+(i.invoiceNo||i.id)+".pdf");
+}
+function printDeposit(id){
+ const d=deposits.find(x=>x.id===id);if(!d)return;
+ const t=tenants.find(x=>x.id===d.tenantId)||{};
+ makePdf("SECURITY DEPOSIT TOKEN",[
+  {kind:"heading",text:"DEPOSIT TRANSACTION"},
+  {left:"Token No.",right:d.token},{left:"Date",right:d.date},{left:"Tenant",right:d.tenantName},{left:"Unit",right:d.unitId},
+  {left:"Transaction type",right:d.type},{kind:"total",text:"Amount: "+money(d.amount)},
+  {left:"Note",right:d.note||"Security deposit transaction"},
+  {kind:"heading",text:"ACKNOWLEDGEMENT"},
+  {left:"Received / Authorized signature",right:"________________"}
+ ],t.phone,"HOME-MANAGER-"+d.token+".pdf");
+}
+</script>
+<script>
+if("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+ window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+}
+</script>
+</body></html>
